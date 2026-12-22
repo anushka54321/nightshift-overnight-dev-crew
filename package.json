@@ -1,0 +1,23 @@
+{
+  "name": "tech-debt-night-crew",
+  "version": "0.1.0",
+  "description": "An autonomous overnight AI developer for tech debt detection and remediation.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest --coverage",
+    "lint": "eslint .",
+    "check": "tsc --noEmit"
+  },
+  "keywords": ["omega", "sonarcloud", "tirion", "technical-debt"],
+  "author": "WeMakeDevs Night Shift Hackathon Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jest": "^29.0.0",
+    "@types/node": "^20.0.0",
+    "eslint": "^8.0.0",
+    "jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "typescript": "^5.0.0"
+  }
+}
