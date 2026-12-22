@@ -113,4 +113,11 @@ async function main(): Promise<void> {
   }
 }
 
-main();
+void main().catch((error: unknown) => {
+  console.error(
+    'Fatal workflow error:',
+    error instanceof Error ? error.message : String(error)
+  );
+
+  process.exitCode = 1;
+});
