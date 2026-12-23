@@ -1,33 +1,32 @@
-# nightshift-overnight-dev-crew
-
 # Tech Debt Night Crew 🌙
 
-An overnight technical-debt monitoring and prioritization prototype built for the WeMakeDevs Night Shift Hackathon.
+**A TypeScript-based technical debt monitoring and prioritization prototype built for the WeMakeDevs Night Shift Hackathon.**
 
 ## Overview
 
-Tech Debt Night Crew demonstrates a workflow for collecting code-quality issues, prioritizing them, saving execution checkpoints, and generating a morning report.
+Tech Debt Night Crew demonstrates a workflow for collecting code-quality issues, prioritizing them, tracking execution progress, and generating a Markdown morning report.
 
-The project is designed around an overnight AI developer workflow using Omega for orchestration and Tirion as the intended coding-agent integration.
+The current version focuses on reliable workflow execution, checkpoint recovery, automated testing, and code-quality reporting.
 
-## Current Features
+## Features
 
 - Demo SonarCloud issue provider with sample bugs, vulnerabilities, and code smells.
-- Issue prioritization by severity and issue type.
-- Persistent JSON checkpoints to track completed and pending tasks.
+- Issue prioritization based on severity and issue type.
+- Persistent JSON checkpoints to track workflow progress.
 - Resume workflow from a previously saved checkpoint.
-- Markdown morning report generation.
-- Automated tests for the issue provider, prioritization, and checkpoint functionality.
-- Controlled pull-the-plug process interruption and recovery demonstration.
+- Automated Markdown morning report generation.
+- Controlled interruption and recovery demonstration.
+- Automated Jest tests.
+- GitHub Actions CI workflow.
+- ESLint and TypeScript validation.
 
 ## Tech Stack
 
 - Node.js
 - TypeScript
 - Jest
-- SonarCloud (planned real integration)
-- Omega (intended orchestration runtime)
-- Tirion (intended coding-agent integration)
+- ESLint
+- SonarCloud (CI quality analysis)
 
 ## Getting Started
 
@@ -54,19 +53,31 @@ npm run build
 npm test
 ```
 
+### Lint
+
+```bash
+npm run lint
+```
+
+### Type Check
+
+```bash
+npm run check
+```
+
 ### Run the Workflow
 
 ```bash
 node dist/index.js
 ```
 
-The workflow generates a report at:
+The generated report is available at:
 
 `reports/morning-report.md`
 
-## Recovery Demonstration
+## Checkpoint Recovery Demonstration
 
-The application saves execution state in `.runtime/checkpoint.json`.
+The application saves workflow execution state in `.runtime/checkpoint.json`.
 
 To trigger the controlled interruption test in PowerShell:
 
@@ -74,28 +85,42 @@ To trigger the controlled interruption test in PowerShell:
 $env:PULL_THE_PLUG_TEST="1"; node dist/index.js
 ```
 
-Stop the process after the checkpoint message using Ctrl+C.
+Stop the process after the checkpoint message using `Ctrl+C`.
 
-Then resume:
+To resume:
 
 ```powershell
 Remove-Item Env:PULL_THE_PLUG_TEST -ErrorAction SilentlyContinue
 node dist/index.js
 ```
 
-The application should resume from the saved checkpoint instead of repeating the completed scan task.
+The workflow resumes using the previously saved checkpoint.
 
-## Current Limitations
+## Validation
 
-- The current SonarCloud client uses sample demo issues. Real SonarCloud API integration is not implemented.
-- Automatic code remediation through Tirion is not yet implemented.
-- A six-hour unattended execution run has not yet been validated.
-- Omega and Tirion integrations should not be considered complete until demonstrated.
+The current local validation results include:
+
+- 5 Jest test suites passed.
+- 11 automated tests passed.
+- TypeScript build passed.
+- TypeScript type check passed.
+- ESLint passed.
+- Local statement coverage: 89.89%.
+- Local line coverage: 90.81%.
+
+SonarCloud CI quality analysis has also passed its Quality Gate in the previously verified run.
+
+## Current Scope and Limitations
+
+- The current SonarCloud client uses sample demo issues. Live SonarCloud issue retrieval is not implemented.
+- Automatic code remediation is not implemented.
+- Full Omega orchestration and Tirion coding-agent integration are not implemented.
+- Six-hour unattended execution is outside the validated scope of this prototype.
 
 ## Safety
 
-The current prototype does not automatically modify source code or merge changes. Review any future automated remediation before merging.
+The current prototype does not automatically modify source code or merge changes. Any future automated remediation should be reviewed before merging.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
