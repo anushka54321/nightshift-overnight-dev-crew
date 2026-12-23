@@ -7,7 +7,7 @@ import { prioritizeIssues } from './utils/priority';
 import { saveCheckpoint, loadCheckpoint, Checkpoint } from './utils/checkpoint';
 import { generateMorningReport } from './reports/morningReport';
 
-async function main(): Promise<void> {
+export async function main(): Promise<void> {
   const previousCheckpoint = loadCheckpoint();
 
   const checkpoint: Checkpoint =
@@ -112,7 +112,7 @@ async function main(): Promise<void> {
     process.exitCode = 1;
   }
 }
-
+if (require.main == module){
 void main().catch((error: unknown) => {
   console.error(
     'Fatal workflow error:',
@@ -120,4 +120,5 @@ void main().catch((error: unknown) => {
   );
 
   process.exitCode = 1;
-});
+ });
+}
